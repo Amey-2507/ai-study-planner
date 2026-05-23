@@ -1,0 +1,13 @@
+{
+  "users": {
+    "ameydhawan2507@gmail.com": {
+      "firstName": "Amey",
+      "lastName": "Dhawan",
+      "email": "ameydhawan2507@gmail.com",
+      "passwordHash": "$2a$12$k3fK8hZqYQ7pMZ7LCK3YLu5ZbLIYUfULQEgAGM9UoYZTz/w4mvGF2",
+      "joinedDate": "2026-05-08T09:32:05.036Z",
+      "bio": "",
+      "avatarImg": null
+    }
+  }
+}

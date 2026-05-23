@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Study Planner</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tabler Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"
+  />
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================================================================
+       APP SHELL
+  ================================================================ -->
+  <div class="app" id="app">
+
+    <!-- ---- SIDEBAR ---- -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="logo">
+        <div class="logo-icon">🧠</div>
+        <div>
+          <div class="logo-name">AI Study Planner</div>
+          <div class="logo-tag">POWERED BY AI</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <span class="nav-section-label">Main</span>
+        <button class="nav-item active" data-page="dashboard">
+          <i class="ti ti-layout-dashboard"></i> Dashboard
+        </button>
+        <button class="nav-item" data-page="subjects">
+          <i class="ti ti-books"></i> Subjects
+        </button>
+        <button class="nav-item" data-page="planner">
+          <i class="ti ti-calendar-event"></i> Study Plan
+        </button>
+        <button class="nav-item" data-page="analytics">
+          <i class="ti ti-chart-bar"></i> Analytics
+        </button>
+        <span class="nav-section-label" style="margin-top:16px">Tools</span>
+        <button class="nav-item" data-page="timer">
+          <i class="ti ti-clock"></i> Study Timer
+        </button>
+        <button class="nav-item" data-page="ai">
+          <i class="ti ti-sparkles"></i> AI Coach
+        </button>
+      </nav>
+
+      <!-- Streak Card -->
+      <div class="streak-card">
+        <div class="streak-label">🔥 Study Streak</div>
+        <div class="streak-count" id="streak-count">1</div>
+        <div class="streak-sub">days in a row</div>
+      </div>
+
+    </aside>
+
+    <!-- ---- MAIN AREA ---- -->
+    <div class="main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div>
+          <h1 class="topbar-title" id="page-title">Dashboard</h1>
+          <p class="topbar-sub" id="page-sub">Welcome back! Here's your study overview.</p>
+        </div>
+        <div class="topbar-actions">
+  <button class="btn btn-ghost" onclick="navigateTo('ai')">
+    <i class="ti ti-sparkles"></i> AI Coach
+  </button>
+  <button class="btn btn-primary" onclick="openModal()">
+    <i class="ti ti-plus"></i> New Plan
+  </button>
+
+  <!-- Profile Avatar -->
+  <div class="profile-avatar-wrap" onclick="window.location.href='profile.html'" title="My Profile">
+    <div class="profile-avatar" id="topbar-avatar">U</div>
+    <span class="profile-avatar-name" id="topbar-name">Account</span>
+  </div>
+</div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="content" id="content">
+        <!-- Rendered by app.js -->
+      </main>
+
+    </div><!-- /main -->
+  </div><!-- /app -->
+
+
+  <!-- ================================================================
+       GENERATE PLAN MODAL
+  ================================================================ -->
+  <div class="modal-overlay" id="modal-overlay" style="display:none" onclick="overlayClose(event)">
+    <div class="modal" id="modal">
+
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">✦ Generate Study Plan</h2>
+          <p class="modal-sub">AI will craft a personalised plan based on your inputs.</p>
+        </div>
+        <button class="btn-icon" onclick="closeModal()"><i class="ti ti-x"></i></button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <select class="form-input" id="f-subject" onchange="toggleCustomField(this)">
+          <option value="DSA">Data Structures &amp; Algorithms</option>
+          <option value="Python">Python Programming</option>
+          <option value="Web Dev">Web Development</option>
+          <option value="Machine Learning">Machine Learning</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="React">React</option>
+          <option value="custom">+ Custom Subject…</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="custom-field" style="display:none">
+        <label class="form-label">Custom Subject Name</label>
+        <input type="text" class="form-input" id="f-custom" placeholder="e.g. Rust, DevOps, Flutter…" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Difficulty Level</label>
+        <select class="form-input" id="f-difficulty">
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate" selected>Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Hours / Day</label>
+          <input type="number" class="form-input" id="f-hours" value="2" min="0.5" max="12" step="0.5" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Total Days</label>
+          <input type="number" class="form-input" id="f-days" value="30" min="7" max="180" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Your Goal <span style="color:var(--text-dim)">(optional)</span></label>
+        <input type="text" class="form-input" id="f-goal"
+          placeholder="e.g. Crack interviews, build a portfolio project…" />
+      </div>
+
+      <!-- AI Result box (shown after generation) -->
+      <div id="modal-ai-result" class="ai-result-box" style="display:none">
+        <div class="ai-result-text" id="modal-ai-text"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" id="gen-btn" onclick="generatePlan()">
+          <i class="ti ti-sparkles"></i> Generate with AI
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- App Script -->
+  <script src="app.js?v=admin-console-1"></script>
+</body>
+</html>
